@@ -1,0 +1,12 @@
+goos: linux
+goarch: arm64
+pkg: github.com/alechenninger/signature-bench
+BenchmarkJWTConstructionAndSigning/Unsigned_ManualHeaderPayload-6                7614338               808.6 ns/op     992 B/op           5 allocs/op
+BenchmarkJWTConstructionAndSigning/HS256_NewTokenEachTime-6                       601465              9708 ns/op      4130 B/op          62 allocs/op
+BenchmarkJWTConstructionAndSigning/HS256_ReusedToken-6                            609562              9330 ns/op      3778 B/op          59 allocs/op
+BenchmarkJWTConstructionAndSigning/RS256_NewTokenEachTime-6                         3187           1940326 ns/op      5579 B/op          62 allocs/op
+BenchmarkJWTConstructionAndSigning/RS256_ReusedToken-6                              3129           1901870 ns/op      5228 B/op          59 allocs/op
+BenchmarkJWTConstructionAndSigning/ES256_NewTokenEachTime-6                       116665             52532 ns/op      6596 B/op          95 allocs/op
+BenchmarkJWTConstructionAndSigning/ES256_ReusedToken-6                            117225             52798 ns/op      6243 B/op          92 allocs/op
+PASS
+ok      github.com/alechenninger/signature-bench        44.837s

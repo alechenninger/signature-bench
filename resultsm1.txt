@@ -1,0 +1,13 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/alechenninger/signature-bench
+cpu: Apple M1 Pro
+BenchmarkJWTConstructionAndSigning/Unsigned_ManualHeaderPayload-10               4081852               290.6 ns/op       992 B/op          5 allocs/op
+BenchmarkJWTConstructionAndSigning/HS256_NewTokenEachTime-10                      309918              3868 ns/op        4131 B/op         62 allocs/op
+BenchmarkJWTConstructionAndSigning/HS256_ReusedToken-10                           321012              3739 ns/op        3779 B/op         59 allocs/op
+BenchmarkJWTConstructionAndSigning/RS256_NewTokenEachTime-10                        1147            991470 ns/op        5198 B/op         59 allocs/op
+BenchmarkJWTConstructionAndSigning/RS256_ReusedToken-10                             1150           1102167 ns/op        4845 B/op         56 allocs/op
+BenchmarkJWTConstructionAndSigning/ES256_NewTokenEachTime-10                       41611             30754 ns/op       10498 B/op        129 allocs/op
+BenchmarkJWTConstructionAndSigning/ES256_ReusedToken-10                            40305             30395 ns/op       10146 B/op        126 allocs/op
+PASS
+ok      github.com/alechenninger/signature-bench        11.099s
