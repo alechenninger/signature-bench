@@ -65,6 +65,26 @@ Relative to unsigned (≈290.6 ns/op):
 - ES256: ~104.6–105.8×
 - RS256: ~3412–3791×
 
+#### Verification results (native, benchtime=5s)
+
+From `resultsm1_with_verify.txt`:
+
+- Parse + verify
+
+| Benchmark         | ns/op | B/op | allocs/op |
+| ----------------- | ----: | ---: | --------: |
+| ParseVerify_HS256 |  5022 | 4560 |        87 |
+| ParseVerify_RS256 | 34240 | 5784 |        91 |
+| ParseVerify_ES256 | 63423 | 5432 |       106 |
+
+- Verify only (isolated crypto)
+
+| Benchmark        | ns/op | B/op | allocs/op |
+| ---------------- | ----: | ---: | --------: |
+| VerifyOnly_HS256 | 508.1 |  832 |         7 |
+| VerifyOnly_RS256 | 29129 | 1856 |        12 |
+| VerifyOnly_ES256 | 58058 | 1696 |        27 |
+
 ### Podman (Linux/ARM64, CPU limit 0.5)
 
 From `resultsm1containercpu0.5.txt` (containerized with `--cpus=0.5`):
@@ -98,12 +118,33 @@ Relative to unsigned (≈808.6 ns/op):
 - ES256: ~65.0–65.3×
 - RS256: ~2353–2400×
 
+#### Verification results (container 0.5 CPU, benchtime=5s)
+
+From `resultsm1containercpu0.5_with_verify.txt`:
+
+- Parse + verify
+
+| Benchmark         |  ns/op | B/op | allocs/op |
+| ----------------- | -----: | ---: | --------: |
+| ParseVerify_HS256 |  11518 | 4521 |        85 |
+| ParseVerify_RS256 |  71297 | 5217 |        86 |
+| ParseVerify_ES256 | 131415 | 5249 |       102 |
+
+- Verify only (isolated crypto)
+
+| Benchmark        |  ns/op | B/op | allocs/op |
+| ---------------- | -----: | ---: | --------: |
+| VerifyOnly_HS256 |   1195 |  832 |         7 |
+| VerifyOnly_RS256 |  59596 | 1328 |         9 |
+| VerifyOnly_ES256 | 119989 | 1552 |        25 |
+
 ## Takeaways
 
 - The absolute per-token overhead of signing (vs header.payload only) is approximately:
   - Native: HS256 ≈ 3.5 µs, ES256 ≈ 30 µs, RS256 ≈ 1.0–1.1 ms
   - Container 0.5 CPU: HS256 ≈ 8.5–8.9 µs, ES256 ≈ 52 µs, RS256 ≈ 1.9–1.94 ms
-- Signing dominates cost vs header.payload construction.
+- Verification cost (parse+verify) roughly: native HS256 ≈ 5 µs, RS256 ≈ 34 µs, ES256 ≈ 63 µs; container 0.5 CPU roughly doubles to triples those.
+- Verify-only (crypto core) is much cheaper than parse+verify, showing overhead of parsing/base64/JSON in the full path.
 - Reusing a `jwt.Token` yields negligible differences; signing recomputes.
 - Constraining CPU increases absolute times but preserves the relative ordering and rough multipliers.
 

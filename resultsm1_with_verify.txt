@@ -1,0 +1,19 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/alechenninger/signature-bench
+cpu: Apple M1 Pro
+BenchmarkJWTConstructionAndSigning/Unsigned_ManualHeaderPayload-10         	17596154	       292.4 ns/op	     992 B/op	       5 allocs/op
+BenchmarkJWTConstructionAndSigning/HS256_NewTokenEachTime-10               	 1565595	      3871 ns/op	    4131 B/op	      62 allocs/op
+BenchmarkJWTConstructionAndSigning/HS256_ReusedToken-10                    	 1580758	      3762 ns/op	    3779 B/op	      59 allocs/op
+BenchmarkJWTConstructionAndSigning/RS256_NewTokenEachTime-10               	    5664	   1033276 ns/op	    5197 B/op	      59 allocs/op
+BenchmarkJWTConstructionAndSigning/RS256_ReusedToken-10                    	    5680	   1015980 ns/op	    4845 B/op	      56 allocs/op
+BenchmarkJWTConstructionAndSigning/ES256_NewTokenEachTime-10               	  206997	     29472 ns/op	   10498 B/op	     129 allocs/op
+BenchmarkJWTConstructionAndSigning/ES256_ReusedToken-10                    	  206812	     29099 ns/op	   10146 B/op	     126 allocs/op
+BenchmarkJWTParseAndVerify/ParseVerify_HS256-10                            	 1208616	      5022 ns/op	    4560 B/op	      87 allocs/op
+BenchmarkJWTParseAndVerify/ParseVerify_RS256-10                            	  177043	     34240 ns/op	    5784 B/op	      91 allocs/op
+BenchmarkJWTParseAndVerify/ParseVerify_ES256-10                            	   94912	     63423 ns/op	    5432 B/op	     106 allocs/op
+BenchmarkJWTVerifyOnly/VerifyOnly_HS256-10                                 	11912142	       508.1 ns/op	     832 B/op	       7 allocs/op
+BenchmarkJWTVerifyOnly/VerifyOnly_RS256-10                                 	  172614	     29129 ns/op	    1856 B/op	      12 allocs/op
+BenchmarkJWTVerifyOnly/VerifyOnly_ES256-10                                 	  102916	     58058 ns/op	    1696 B/op	      27 allocs/op
+PASS
+ok  	github.com/alechenninger/signature-bench	93.015s

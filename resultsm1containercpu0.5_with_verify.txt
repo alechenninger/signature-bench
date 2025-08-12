@@ -1,0 +1,18 @@
+goos: linux
+goarch: arm64
+pkg: github.com/alechenninger/signature-bench
+BenchmarkJWTConstructionAndSigning/Unsigned_ManualHeaderPayload-6         	 7553916	       782.3 ns/op	     992 B/op	       5 allocs/op
+BenchmarkJWTConstructionAndSigning/HS256_NewTokenEachTime-6               	  537408	      9495 ns/op	    4130 B/op	      62 allocs/op
+BenchmarkJWTConstructionAndSigning/HS256_ReusedToken-6                    	  594242	      9545 ns/op	    3778 B/op	      59 allocs/op
+BenchmarkJWTConstructionAndSigning/RS256_NewTokenEachTime-6               	    2994	   1942955 ns/op	    5580 B/op	      62 allocs/op
+BenchmarkJWTConstructionAndSigning/RS256_ReusedToken-6                    	    3022	   1912469 ns/op	    5227 B/op	      59 allocs/op
+BenchmarkJWTConstructionAndSigning/ES256_NewTokenEachTime-6               	  115524	     52702 ns/op	    6596 B/op	      95 allocs/op
+BenchmarkJWTConstructionAndSigning/ES256_ReusedToken-6                    	  118340	     52138 ns/op	    6244 B/op	      92 allocs/op
+BenchmarkJWTParseAndVerify/ParseVerify_HS256-6                            	  538602	     11518 ns/op	    4521 B/op	      85 allocs/op
+BenchmarkJWTParseAndVerify/ParseVerify_RS256-6                            	   85574	     71297 ns/op	    5217 B/op	      86 allocs/op
+BenchmarkJWTParseAndVerify/ParseVerify_ES256-6                            	   44106	    131415 ns/op	    5249 B/op	     102 allocs/op
+BenchmarkJWTVerifyOnly/VerifyOnly_HS256-6                                 	 4939057	      1195 ns/op	     832 B/op	       7 allocs/op
+BenchmarkJWTVerifyOnly/VerifyOnly_RS256-6                                 	  100351	     59596 ns/op	    1328 B/op	       9 allocs/op
+BenchmarkJWTVerifyOnly/VerifyOnly_ES256-6                                 	   49808	    119989 ns/op	    1552 B/op	      25 allocs/op
+PASS
+ok  	github.com/alechenninger/signature-bench	84.892s
